@@ -14,7 +14,7 @@ imaginary quadratic), for every `ε > 0` and all `s` close enough to `1` from th
 most the Minkowski bound `M = (2/π)√|D|`; a field of degree 2 has at most `d(m)` ideals of norm
 `m`; and the divisor sum up to `x` is at most `x(1 + log x)`.
 
-**Status.** `Proof_draft.lean` compiles against Lean 4.33.1 / Mathlib with three lemmas still
-stubbed (`sorry`): the ideal count `card_ideal_absNorm_eq_le`, and the two lemmas on field
-invariants `residue_quadratic` and `residue_of_finrank_one`. Everything else, including the final
-assembly `OMA.solution`, is proved.
+**Status.** `Proof_draft.lean` compiles against Lean 4.33.1 / Mathlib with one lemma still
+stubbed (`sorry`): the ideal count `card_ideal_absNorm_eq_le` (a field of degree 2 has at most
+`d(m)` ideals of norm `m`). Everything else, including the final assembly `OMA.solution`, is
+proved.

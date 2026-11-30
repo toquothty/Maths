@@ -14,6 +14,91 @@ is at most `x * (1 + log x)`. No L-function is used.
 
 namespace Erdos90Quadratic
 
+open NumberField Module
+open scoped NumberField nonZeroDivisors
+
+/- ### A. Ideals of given norm in a field of degree 2 (PLACEHOLDER) -/
+
+theorem card_ideal_absNorm_eq_le (K : Type) [Field K] [NumberField K] (h2 : finrank ℚ K = 2)
+    (m : ℕ) (hm : m ≠ 0) :
+    Nat.card {I : Ideal (𝓞 K) // Ideal.absNorm I = m} ≤ m.divisors.card := by
+  sorry
+
+end Erdos90Quadratic
+
+namespace Erdos90Quadratic
+
+open NumberField Real Module
+open scoped NumberField nonZeroDivisors
+
+/-- The regulator of a number field with exactly one infinite place is `1`: the unit rank is `0`,
+so the regulator is the absolute value of the determinant of an empty matrix. -/
+theorem regulator_eq_one_of_card_infinitePlace_eq_one (K : Type) [Field K] [NumberField K]
+    (h : Fintype.card (NumberField.InfinitePlace K) = 1) :
+    NumberField.Units.regulator K = 1 := by
+  classical
+  have he : IsEmpty {w : NumberField.InfinitePlace K //
+      w ≠ NumberField.Units.dirichletUnitTheorem.w₀} := by
+    have hs : Subsingleton (NumberField.InfinitePlace K) :=
+      Fintype.card_le_one_iff_subsingleton.mp h.le
+    exact ⟨fun w => w.2 (Subsingleton.elim _ _)⟩
+  rw [NumberField.Units.regulator_eq_det', Matrix.det_isEmpty, abs_one]
+
+/-- A number field of degree `1` over `ℚ` has discriminant `1`, being isomorphic to `ℚ`. -/
+theorem discr_eq_one_of_finrank_eq_one (F : Type) [Field F] [NumberField F]
+    (h1 : Module.finrank ℚ F = 1) : NumberField.discr F = 1 := by
+  have hbt : (⊥ : Subalgebra ℚ F) = ⊤ := Subalgebra.bot_eq_top_of_finrank_eq_one h1
+  have e : F ≃ₐ[ℚ] ℚ :=
+    (Subalgebra.topEquiv.symm.trans (Subalgebra.equivOfEq ⊤ ⊥ hbt.symm)).trans
+      (Algebra.botEquiv ℚ F)
+  rw [NumberField.discr_eq_discr_of_algEquiv F e, Rat.numberField_discr]
+
+/-- Invariants of an imaginary quadratic field. -/
+theorem residue_quadratic (K : Type) [Field K] [NumberField K] [IsTotallyComplex K]
+    (h2 : finrank ℚ K = 2) :
+    InfinitePlace.nrComplexPlaces K = 1 ∧
+    dedekindZeta_residue K =
+      2 * π * classNumber K / (Units.torsionOrder K * √|(discr K : ℝ)|) := by
+  have hr : NumberField.InfinitePlace.nrRealPlaces K = 0 :=
+    NumberField.IsTotallyComplex.nrRealPlaces_eq_zero K
+  have hc : NumberField.InfinitePlace.nrComplexPlaces K = 1 := by
+    have h := NumberField.InfinitePlace.card_add_two_mul_card_eq_rank K
+    omega
+  have hcard : Fintype.card (NumberField.InfinitePlace K) = 1 := by
+    rw [NumberField.InfinitePlace.card_eq_nrRealPlaces_add_nrComplexPlaces, hr, hc]
+  refine ⟨hc, ?_⟩
+  rw [NumberField.dedekindZeta_residue_def, hr, hc,
+    regulator_eq_one_of_card_infinitePlace_eq_one K hcard, pow_zero, pow_one, one_mul, mul_one]
+
+/-- Invariants of a number field of degree 1. -/
+theorem residue_of_finrank_one (F : Type) [Field F] [NumberField F] (h1 : finrank ℚ F = 1) :
+    dedekindZeta_residue F = 1 ∧ |(discr F : ℝ)| = 1 := by
+  have hr : NumberField.InfinitePlace.nrRealPlaces F = 1 :=
+    NumberField.InfinitePlace.nrRealPlaces_eq_one_of_finrank_eq_one h1
+  have hc : NumberField.InfinitePlace.nrComplexPlaces F = 0 :=
+    NumberField.InfinitePlace.nrComplexPlaces_eq_zero_of_finrank_eq_one h1
+  have hcard : Fintype.card (NumberField.InfinitePlace F) = 1 := by
+    rw [NumberField.InfinitePlace.card_eq_nrRealPlaces_add_nrComplexPlaces, hr, hc]
+  have hreg : NumberField.Units.regulator F = 1 :=
+    regulator_eq_one_of_card_infinitePlace_eq_one F hcard
+  have htors : NumberField.Units.torsionOrder F = 2 :=
+    NumberField.Units.torsionOrder_eq_two_of_odd_finrank (by rw [h1]; exact odd_one)
+  have hdiscr : NumberField.discr F = 1 := discr_eq_one_of_finrank_eq_one F h1
+  have hclass : NumberField.classNumber F = 1 := by
+    rw [NumberField.classNumber_eq_one_iff]
+    apply RingOfIntegers.isPrincipalIdealRing_of_abs_discr_lt
+    rw [hdiscr, hc, h1]
+    norm_num
+  have habs : |(NumberField.discr F : ℝ)| = 1 := by
+    rw [hdiscr, Int.cast_one, abs_one]
+  refine ⟨?_, habs⟩
+  rw [NumberField.dedekindZeta_residue_def, hr, hc, hreg, htors, hclass, habs]
+  norm_num
+
+end Erdos90Quadratic
+
+namespace Erdos90Quadratic
+
 open NumberField Real Module Filter Topology
 open scoped NumberField nonZeroDivisors
 
@@ -153,23 +238,9 @@ namespace Erdos90Quadratic
 open NumberField Real Module Filter Topology
 open scoped NumberField nonZeroDivisors
 
-/- stubs (proved elsewhere) -/
-theorem card_ideal_absNorm_eq_le (K : Type) [Field K] [NumberField K] (h2 : finrank ℚ K = 2)
-    (m : ℕ) (hm : m ≠ 0) :
-    Nat.card {I : Ideal (𝓞 K) // Ideal.absNorm I = m} ≤ m.divisors.card := by
-  sorry
 
 
-theorem residue_quadratic (K : Type) [Field K] [NumberField K] [IsTotallyComplex K]
-    (h2 : finrank ℚ K = 2) :
-    InfinitePlace.nrComplexPlaces K = 1 ∧
-    dedekindZeta_residue K =
-      2 * π * classNumber K / (Units.torsionOrder K * √|(discr K : ℝ)|) := by
-  sorry
 
-theorem residue_of_finrank_one (F : Type) [Field F] [NumberField F] (h1 : finrank ℚ F = 1) :
-    dedekindZeta_residue F = 1 ∧ |(discr F : ℝ)| = 1 := by
-  sorry
 
 
 /- ### C. The class number is at most the number of ideals below the Minkowski bound -/
