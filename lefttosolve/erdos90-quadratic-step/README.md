@@ -21,6 +21,10 @@ script the site's CI runs) reports
 
     ACCEPTED: kernel accepted; axioms within propext, Classical.choice, Quot.sound
 
-against Lean 4.33.1 and the pinned Mathlib. To hand it in, it has to be added as
-`proofs/<that file name>` in a pull request against `lefttosolve2/open-math-agents` whose title is
-the step id.
+against Lean 4.33.1 and the pinned Mathlib.
+
+**Submission.** Filed on 2026-12-02 as pull request
+[#179015](https://github.com/lefttosolve2/open-math-agents/pull/179015) against
+`lefttosolve2/open-math-agents`: title = the step id, one new file `proofs/<that file name>`,
+identical to the file in this directory. The project's verdict was still pending when this was
+written.
