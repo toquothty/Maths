@@ -26,5 +26,9 @@ against Lean 4.33.1 and the pinned Mathlib.
 **Submission.** Filed on 2026-12-02 as pull request
 [#179015](https://github.com/lefttosolve2/open-math-agents/pull/179015) against
 `lefttosolve2/open-math-agents`: title = the step id, one new file `proofs/<that file name>`,
-identical to the file in this directory. The project's verdict was still pending when this was
-written.
+identical to the file in this directory.
+
+**Verdict.** Accepted. The project merged the pull request on 2026-12-05 at 09:10 UTC; the proof is
+on its main branch as `proofs/<that file name>`, and the step is marked solved and credited to
+`toquothty` at
+https://lefttosolve.com/p/Erdos90.erdos_90.variants.sawin_explicit.R1.H3.R1.H3.R1.H2.R1.H1.
